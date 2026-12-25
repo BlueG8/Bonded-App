@@ -28,6 +28,14 @@ dist/
 .env.production
 *.env
 
+# environment backups and local overrides
+.env*
+!.env.example
+!env.example
+**/.env.backup
+*.env.backup
+.env.backup
+
 # cursor rules
 .cursorrules
 .cursor/

@@ -19,14 +19,20 @@ class EmailService {
    */
   async initialize(userEmail, userName) {
     try {
+      // Read EmailJS configuration strictly from environment variables
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+
+      // Guard so emailjs.init is never called with a missing key
+      if (!publicKey || !serviceId || !templateId) {
+        throw new Error('EmailJS not configured - missing environment variables');
+      }
+
       // Load EmailJS library if not already loaded
       if (!this.emailJSLoaded) {
         await this.loadEmailJS();
       }
-
-      // Get EmailJS public key from environment variables
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 
-                       '2C_y5Y8A7moWYpk96'; // Fallback public key
 
       // Initialize EmailJS with production configuration
       // Note: This requires proper EmailJS account setup as documented in EMAILJS_PRODUCTION_SETUP.md
@@ -98,15 +104,11 @@ class EmailService {
       // Check if EmailJS is properly configured before attempting to send
       // Get EmailJS configuration from environment variables
 
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 
-           'service_c7hb19g'; // Your actual service ID as fallback - 'service_n2rlbye'
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 
-           'template_mbgwe3j'; // Your actual template ID as fallback - 'template_9qqunmm'
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 
-           'IySvZB7dyZbYcqMij'; // Your actual public key as fallback - '2C_y5Y8A7moWYpk96'
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-
-      // Validate configuration - all should be available now with fallbacks
+      // Validate configuration from environment variables only
       if (!serviceId || !templateId || !publicKey) {
         throw new Error('EmailJS not configured - missing environment variables');
       }
