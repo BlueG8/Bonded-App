@@ -363,6 +363,10 @@ export const PartnerInvite = () => {
             inviteResult.invite_link,
             inviterName
           );
+
+          if (!emailResult?.success) {
+            throw new Error(emailResult?.error || 'Email service unavailable');
+          }
           
           setInviteStatus({
             status: 'sent',
